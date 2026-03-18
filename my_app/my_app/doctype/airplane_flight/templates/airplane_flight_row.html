@@ -1,0 +1,25 @@
+<!-- <div>
+	<a href="{{ doc.route }}">{{ doc.title or doc.name }}</a>
+</div> -->
+<!-- this is a sample default list template -->
+ 
+
+<div>
+  <div class="card" style="padding: 16px; margin-bottom: 12px;">
+    <div style="font-weight: bold; font-size: 1.1em;">
+      {{ doc.airplane }}
+    </div>
+    <div>
+      {{ doc.source_airport_code }} → {{ doc.destination_airport_code }}
+    </div>
+    <div style="margin-top: 8px; color: #555;">
+      {{ frappe.utils.format_date(doc.date_of_departure, "d MMMM, YYYY") }} |
+      {{ frappe.utils.format_time(doc.date_of_departure, "HH:mm:ss") }} |
+      {{ frappe.utils.format_duration(doc.duration) }}
+    </div>
+    <div style="margin-top: 12px;">
+      <a href="{{ doc.route }}" style="color: #227aff;">View Flight</a>
+    </div>
+  </div>
+</div>
+

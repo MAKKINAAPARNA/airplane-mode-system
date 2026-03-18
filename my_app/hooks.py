@@ -5,6 +5,7 @@ app_description = "for using hr modules"
 app_email = "aparna.makkina@gmail.com"
 app_license = "mit"
 
+
 # Apps
 # ------------------
 
@@ -41,10 +42,30 @@ app_license = "mit"
 
 # include js in page
 # page_js = {"page" : "public/js/file.js"}
+doc_events = {
+    "Employee": {
+        "validate":"my_app.overrides.employee_hooks.validate_employee",
+        "after_insert":"my_app.overrides.employee_hooks.after_insert_employee"
+    }
+}
+doctype_js = {
+    "Employee":"public/js/employee_hooks.js",
+    
+}
+
+scheduler_events = {
+    "daily": [
+        "my_app.overrides.scheduler_tasks.daily_test_job"
+    ]
+}
 
 # include js in doctype views
 # doctype_js = {"doctype" : "public/js/doctype.js"}
 # doctype_list_js = {"doctype" : "public/js/doctype_list.js"}
+doctype_list_js = {
+    "fieldexcel": "public/js/field_excel_listview.js"
+}
+
 # doctype_tree_js = {"doctype" : "public/js/doctype_tree.js"}
 # doctype_calendar_js = {"doctype" : "public/js/doctype_calendar.js"}
 
@@ -241,4 +262,7 @@ app_license = "mit"
 # default_log_clearing_doctypes = {
 # 	"Logging DocType Name": 30  # days to retain logs
 # }
+patches = [
+    "my_app.my_app.patches.populate_seats"
+]
 

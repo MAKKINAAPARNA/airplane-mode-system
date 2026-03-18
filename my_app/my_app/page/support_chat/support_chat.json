@@ -1,0 +1,23 @@
+{
+ "content": null,
+ "creation": "2026-02-24 18:29:50.632928",
+ "docstatus": 0,
+ "doctype": "Page",
+ "idx": 0,
+ "modified": "2026-02-24 18:31:13.045342",
+ "modified_by": "Administrator",
+ "module": "my_app",
+ "name": "support-chat",
+ "owner": "Administrator",
+ "page_name": "support-chat",
+ "roles": [
+  {
+   "role": "Desk User"
+  }
+ ],
+ "script": null,
+ "standard": "Yes",
+ "style": null,
+ "system_page": 1,
+ "title": "Support Chat"
+}

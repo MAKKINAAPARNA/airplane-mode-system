@@ -1,0 +1,80 @@
+{
+ "actions": [],
+ "autoname": "autoincrement",
+ "creation": "2026-01-28 11:43:51.697669",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "section_break_ykbl",
+  "rate",
+  "excel_name",
+  "excel_phone_number",
+  "excel_location",
+  "excel_study",
+  "excel_percentage"
+ ],
+ "fields": [
+  {
+   "fieldname": "section_break_ykbl",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "rate",
+   "fieldtype": "Rating",
+   "label": "rate"
+  },
+  {
+   "fieldname": "excel_name",
+   "fieldtype": "Data",
+   "label": "Name"
+  },
+  {
+   "fieldname": "excel_phone_number",
+   "fieldtype": "Data",
+   "label": "Phone Number"
+  },
+  {
+   "fieldname": "excel_location",
+   "fieldtype": "Data",
+   "label": "Location"
+  },
+  {
+   "fieldname": "excel_study",
+   "fieldtype": "Data",
+   "label": "Study"
+  },
+  {
+   "fieldname": "excel_percentage",
+   "fieldtype": "Int",
+   "label": "Percentage"
+  }
+ ],
+ "grid_page_length": 50,
+ "index_web_pages_for_search": 1,
+ "links": [],
+ "modified": "2026-01-29 12:28:49.280045",
+ "modified_by": "Administrator",
+ "module": "my_app",
+ "name": "fieldexcel",
+ "naming_rule": "Autoincrement",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "row_format": "Dynamic",
+ "rows_threshold_for_grid_search": 20,
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": []
+}

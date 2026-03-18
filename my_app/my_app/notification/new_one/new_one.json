@@ -1,0 +1,37 @@
+{
+ "attach_print": 0,
+ "channel": "Email",
+ "condition": "doc.status==\"Scheduled\"",
+ "creation": "2025-11-12 11:33:39.211112",
+ "days_in_advance": 0,
+ "docstatus": 0,
+ "doctype": "Notification",
+ "document_type": "Airplane Flight",
+ "enabled": 0,
+ "event": "Save",
+ "idx": 0,
+ "is_standard": 1,
+ "message": "<p>Add your message here</p>\n",
+ "message_type": "Markdown",
+ "modified": "2025-11-12 14:36:48.895455",
+ "modified_by": "Administrator",
+ "module": "my_app",
+ "name": "new one",
+ "owner": "Administrator",
+ "recipients": [
+  {
+   "receiver_by_document_field": "owner",
+   "receiver_by_role": "System Manager"
+  },
+  {
+   "condition": "",
+   "receiver_by_document_field": "owner",
+   "receiver_by_role": "Flight Crew Member"
+  }
+ ],
+ "send_system_notification": 1,
+ "send_to_all_assignees": 0,
+ "sender": "Support",
+ "sender_email": "demo15056@gmail.com",
+ "subject": "new one"
+}

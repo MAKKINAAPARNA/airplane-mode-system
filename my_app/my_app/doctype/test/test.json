@@ -1,0 +1,53 @@
+{
+ "actions": [],
+ "autoname": "autoincrement",
+ "creation": "2025-12-09 11:59:43.838626",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "title",
+  "status",
+  "tech"
+ ],
+ "fields": [
+  {
+   "fieldname": "title",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "title",
+   "options": "Airplane",
+   "reqd": 1
+  },
+  {
+   "default": "NO",
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "label": "status",
+   "options": "\nNO\nYES",
+   "placeholder": "select the options"
+  },
+  {
+   "fieldname": "tech",
+   "fieldtype": "Data",
+   "label": "tech id"
+  }
+ ],
+ "grid_page_length": 50,
+ "index_web_pages_for_search": 1,
+ "istable": 1,
+ "links": [],
+ "modified": "2025-12-10 10:12:12.816021",
+ "modified_by": "Administrator",
+ "module": "my_app",
+ "name": "Test",
+ "naming_rule": "Autoincrement",
+ "owner": "Administrator",
+ "permissions": [],
+ "row_format": "Dynamic",
+ "rows_threshold_for_grid_search": 20,
+ "show_title_field_in_link": 1,
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "title_field": "title"
+}

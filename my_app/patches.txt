@@ -4,3 +4,7 @@
 
 [post_model_sync]
 # Patches added in this section will be executed after doctypes are migrated
+
+my_app.my_app.patches.populate_seat
+
+my_app.my_app.doctype.airplane.patches.set_audit_status

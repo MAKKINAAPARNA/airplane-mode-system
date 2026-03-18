@@ -1,0 +1,273 @@
+{
+ "actions": [],
+ "allow_rename": 1,
+ "autoname": "format:{flight}-{source_airport_code}-to-{destination_airport_code}-{####}",
+ "creation": "2025-10-29 15:01:51.057451",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "welcome",
+  "section_break_cqvp",
+  "image",
+  "section_break_zpc5",
+  "passenger",
+  "status",
+  "column_break_ivhi",
+  "flight",
+  "seat",
+  "column_break_tomn",
+  "source_airport_code",
+  "column_break_fsbw",
+  "destination_airport_code",
+  "section_break_e4sa",
+  "add_ons",
+  "section_break_cltn",
+  "flight_price",
+  "column_break_dmii",
+  "total_amount",
+  "section_break_mgux",
+  "departure_details",
+  "departure_date",
+  "duration_of_flight",
+  "column_break_xypi",
+  "departure_time",
+  "amended_from",
+  "test"
+ ],
+ "fields": [
+  {
+   "fieldname": "passenger",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Passenger ",
+   "options": "Flight Passenger",
+   "reqd": 1
+  },
+  {
+   "fetch_from": "flight.source_airport_code",
+   "fieldname": "source_airport_code",
+   "fieldtype": "Data",
+   "label": "Source Airport Code",
+   "read_only": 1
+  },
+  {
+   "fetch_from": "flight.destination_airport_code",
+   "fieldname": "destination_airport_code",
+   "fieldtype": "Data",
+   "label": "Destination Airport Code",
+   "read_only": 1
+  },
+  {
+   "fieldname": "flight",
+   "fieldtype": "Link",
+   "label": "Flight",
+   "options": "Airplane Flight",
+   "reqd": 1
+  },
+  {
+   "fetch_from": "flight.date_of_departure",
+   "fieldname": "departure_date",
+   "fieldtype": "Date",
+   "label": "Departure Date",
+   "reqd": 1
+  },
+  {
+   "fetch_from": "flight.time_of_departure",
+   "fieldname": "departure_time",
+   "fieldtype": "Time",
+   "label": "Departure Time",
+   "reqd": 1
+  },
+  {
+   "fetch_from": "flight.duration",
+   "fieldname": "duration_of_flight",
+   "fieldtype": "Duration",
+   "label": "Duration of Flight",
+   "reqd": 1
+  },
+  {
+   "fieldname": "image",
+   "fieldtype": "HTML",
+   "label": "image",
+   "options": "<img alt=\"My Image\" src=\"https://media.istockphoto.com/id/1258141375/vector/plane-travel-icon-air-travel-around-the-world-flying-around-the-world-travel-agency-logo.jpg?s=612x612&amp;w=0&amp;k=20&amp;c=QaZk5NDYsdfKd_7iUNAe3CImkcwlzyaibpMuYIteeWY=\" style=\"position: absolute; top: 100px; left: 100px; width: 2000px;\">"
+  },
+  {
+   "fieldname": "departure_details",
+   "fieldtype": "Heading",
+   "label": "Departure Details"
+  },
+  {
+   "fieldname": "section_break_e4sa",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "column_break_tomn",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "column_break_fsbw",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "section_break_cltn",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "welcome",
+   "fieldtype": "HTML",
+   "label": "WELCOME",
+   "options": "<p style=\"text-align: center; font-weight: bold;\">\n  WELCOME TO AIRLINES.\n</p>\n"
+  },
+  {
+   "fieldname": "section_break_cqvp",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "section_break_zpc5",
+   "fieldtype": "Section Break"
+  },
+  {
+   "default": "Booked",
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "label": "status",
+   "options": "Booked\nChecked-In\nBoarded",
+   "reqd": 1,
+   "sort_options": 1
+  },
+  {
+   "fieldname": "add_ons",
+   "fieldtype": "Table",
+   "label": "Add ons",
+   "options": "Airplane Ticket Add-on Item"
+  },
+  {
+   "fieldname": "flight_price",
+   "fieldtype": "Currency",
+   "label": "Flight Price",
+   "reqd": 1
+  },
+  {
+   "fieldname": "total_amount",
+   "fieldtype": "Currency",
+   "label": "Total Amount",
+   "read_only": 1
+  },
+  {
+   "fieldname": "seat",
+   "fieldtype": "Data",
+   "label": "Seat",
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_ivhi",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "column_break_dmii",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "section_break_mgux",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "column_break_xypi",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "amended_from",
+   "fieldtype": "Link",
+   "label": "Amended From",
+   "no_copy": 1,
+   "options": "Airplane Ticket",
+   "print_hide": 1,
+   "read_only": 1,
+   "search_index": 1
+  },
+  {
+   "fieldname": "test",
+   "fieldtype": "Link",
+   "label": "test",
+   "options": "Test"
+  }
+ ],
+ "grid_page_length": 50,
+ "index_web_pages_for_search": 1,
+ "is_submittable": 1,
+ "links": [],
+ "modified": "2025-12-09 12:01:28.601393",
+ "modified_by": "Administrator",
+ "module": "my_app",
+ "name": "Airplane Ticket",
+ "naming_rule": "Expression",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Travel Agent",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Airport Authority Personnel",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Flight Crew Member",
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "row_format": "Dynamic",
+ "rows_threshold_for_grid_search": 20,
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [
+  {
+   "color": "Gray",
+   "title": "Booked"
+  },
+  {
+   "color": "Purple",
+   "title": "Checked-In"
+  },
+  {
+   "color": "Green",
+   "title": "Boarded"
+  }
+ ],
+ "track_changes": 1
+}

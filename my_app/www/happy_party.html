@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy & Party!</title>
+    <style>
+        body {
+            font-family: 'Outfit', sans-serif;
+            /* Using a modern font if available, fallback sans-serif */
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            overflow: hidden;
+            /* Prevent scrollbars from falling elements */
+        }
+
+        .container {
+            text-align: center;
+            background: rgba(255, 255, 255, 0.8);
+            padding: 3rem;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.5);
+        }
+
+        h1 {
+            color: #333;
+            margin-bottom: 2rem;
+            font-size: 2rem;
+        }
+
+        button {
+            border: none;
+            padding: 15px 30px;
+            font-size: 1.2rem;
+            border-radius: 50px;
+            cursor: pointer;
+            margin: 0 10px;
+            transition: transform 0.2s, box-shadow 0.2s;
+            font-weight: 600;
+        }
+
+        button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        button:active {
+            transform: translateY(-1px);
+        }
+
+        .btn-happy {
+            background: linear-gradient(45deg, #FFD700, #FFA500);
+            color: white;
+            box-shadow: 0 4px 15px rgba(255, 165, 0, 0.4);
+        }
+
+        .btn-party {
+            background: linear-gradient(45deg, #FF69B4, #9370DB);
+            color: white;
+            box-shadow: 0 4px 15px rgba(147, 112, 219, 0.4);
+        }
+
+        /* Animation Elements */
+        .smiley,
+        .confetti {
+            position: absolute;
+            pointer-events: none;
+            user-select: none;
+            animation-timing-function: linear;
+            /* Changed from ease-out to linear for consistent falling */
+        }
+
+        .smiley {
+            font-size: 2rem;
+            animation-name: floatUp;
+            bottom: -50px;
+            /* Start below screen */
+        }
+
+        @keyframes floatUp {
+            0% {
+                transform: translateY(0) scale(0.5);
+                opacity: 0;
+            }
+
+            10% {
+                opacity: 1;
+            }
+
+            100% {
+                transform: translateY(-120vh) scale(1.2);
+                /* Float way up */
+                opacity: 0;
+            }
+        }
+
+        .confetti {
+            width: 10px;
+            height: 10px;
+            animation-name: fallDown;
+            top: -20px;
+            /* Start above screen */
+        }
+
+        @keyframes fallDown {
+            0% {
+                transform: translateY(0) rotate(0deg);
+                opacity: 1;
+            }
+
+            100% {
+                transform: translateY(110vh) rotate(720deg);
+                opacity: 0;
+            }
+        }
+    </style>
+    <!-- Preload font to ensure nice typography -->
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+    <div class="container">
+        <h1>Make Your Choice!</h1>
+        <button class="btn-happy" onclick="triggerHappy()">Happy 😊</button>
+        <button class="btn-party" onclick="triggerParty()">Party 🎉</button>
+    </div>
+
+    <script>
+        function triggerHappy() {
+            const smileys = ['😀', '😁', '😂', '🤣', '😃', '😄', '😅', '😆', '😉', '😊', '😋', '😎', '😍', '😘'];
+            const container = document.body;
+
+            for (let i = 0; i < 20; i++) {
+                const smiley = document.createElement('div');
+                smiley.classList.add('smiley');
+                smiley.innerText = smileys[Math.floor(Math.random() * smileys.length)];
+
+                // Random positioning
+                smiley.style.left = Math.random() * 100 + 'vw';
+                smiley.style.animationDuration = (Math.random() * 2 + 2) + 's'; // 2-4s
+                smiley.style.fontSize = (Math.random() * 20 + 20) + 'px';
+
+                container.appendChild(smiley);
+
+                // Cleanup
+                setTimeout(() => {
+                    smiley.remove();
+                }, 4000);
+            }
+        }
+
+        function triggerParty() {
+            const colors = ['#f44336', '#e91e63', '#9c27b0', '#673ab7', '#3f51b5', '#2196f3', '#03a9f4', '#00bcd4', '#009688', '#4caf50', '#8bc34a', '#cddc39', '#ffeb3b', '#ffc107', '#ff9800', '#ff5722'];
+            const container = document.body;
+
+            for (let i = 0; i < 50; i++) {
+                const confetti = document.createElement('div');
+                confetti.classList.add('confetti');
+
+                // Random properties
+                confetti.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+                confetti.style.left = Math.random() * 100 + 'vw';
+                confetti.style.animationDuration = (Math.random() * 3 + 2) + 's';
+                confetti.style.opacity = Math.random();
+
+                container.appendChild(confetti);
+
+                // Cleanup
+                setTimeout(() => {
+                    confetti.remove();
+                }, 5000);
+            }
+        }
+    </script>
+</body>
+
+</html>
